@@ -1,0 +1,485 @@
+/* =========================================================
+   Macon County, NC — Custom Styles
+   Bootstrap does most of the work. This file adds OUR look.
+   ========================================================= */
+
+/* ---------- 1. Colors & fonts (change them here, they change everywhere) ---------- */
+:root {
+  --gold: #B88830;           /* matches the county seal */
+  --gold-light: #D4A84A;     /* lighter seal gold for hovers: 7.2:1 with navy, passes AAA */
+  --navy: #14213D;           /* main dark color: 16:1 with white, 5.0:1 with gold */
+  --light-blue: #EEF4F8;
+  --alert-pink: #FDECEC;
+  --alert-red: #8B1E1E;
+  --heading-font: "Fraunces", Georgia, serif;
+  --body-font: "DM Sans", Arial, sans-serif;
+  --bs-body-color: #14213D;  /* tells Bootstrap's tables and forms to use navy too */
+}
+
+body {
+  font-family: var(--body-font);
+  color: var(--navy);
+  background-color: var(--light-blue);
+}
+
+h1, h2, h3, .h1, .h5, .h6, .brand-name {
+  font-family: var(--heading-font);
+  font-weight: 700;
+}
+
+/* Keyboard focus: a clear outline so keyboard users can see where they are (gold on navy areas) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Skip link (hidden until a keyboard user presses Tab) */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  background: var(--navy);
+  color: #fff;
+  padding: 0.5rem 1rem;
+}
+
+/* ---------- 2. Alert bar ---------- */
+.site-alert {
+  background-color: var(--alert-pink);
+  color: var(--alert-red);
+  border: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+/* ---------- 3. Header & menu ---------- */
+.site-header {
+  background-color: var(--navy);      /* inside pages: solid navy bar */
+}
+
+/* Home page only: menu floats over the photo (no box or fade behind it) */
+.header-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: transparent;
+}
+
+/* A soft dark halo around the white menu letters keeps them readable on light sky */
+.header-overlay .nav-link,
+.header-overlay .brand-name,
+.header-overlay .brand-tag {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);   /* very soft halo */
+}
+
+/* No halo on the gold "current page" box (navy text on gold already passes) */
+.header-overlay .nav-link.active,
+.header-overlay .nav-link:hover,
+.header-overlay .nav-link.show {
+  text-shadow: none;
+}
+
+.navbar-brand {
+  white-space: normal;
+}
+
+.brand-name {
+  display: block;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.brand-tag {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.navbar-dark .nav-link {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.9rem;
+}
+
+/* Big screens: more space between menu items */
+@media (min-width: 1200px) {
+  .navbar-dark .navbar-nav .nav-link {
+    padding-left: 1.4rem;
+    padding-right: 1.4rem;
+  }
+}
+
+/* Rounded light-gold box on hover and on the current page (matches the quick-link cards) */
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus-visible,
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .nav-link.show {
+  color: var(--navy);                  /* navy on light gold = 7.2:1, passes AAA */
+  background-color: var(--gold-light);
+  border-radius: 0.5rem;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--light-blue);
+}
+
+/* Small screens: give the open menu a solid background so text is readable */
+@media (max-width: 991.98px) {
+  .header-overlay {
+    background: rgba(20, 33, 61, 0.92);
+  }
+  .navbar-collapse {
+    padding-bottom: 1rem;
+  }
+}
+
+/* ---------- 4. Slideshow ---------- */
+.hero .carousel-item img {
+  height: 100vh;
+  min-height: 420px;
+  object-fit: cover;         /* fills the space without stretching the photo */
+}
+
+.hero .carousel-item img.focus-bottom {
+  object-position: center 55%;   /* show the mountain ridge and some sky */
+}
+
+/* Gentle, even dimming over the whole photo so white text stays readable (contrast) */
+.hero .carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3) 35%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.6));  /* gentle dimming, a bit more at the top and bottom */
+}
+
+.hero .carousel-caption {
+  z-index: 2;
+  bottom: 3.5rem;
+}
+
+.hero .carousel-caption h1,
+.hero .carousel-caption .h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero .carousel-caption p {
+  font-size: 1.1rem;
+}
+
+/* ---------- 5. Quick links ---------- */
+.quick-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.5rem 1rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  color: var(--navy);
+  font-weight: 600;
+  text-transform: uppercase;   /* all caps, to match the menu */
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.quick-link:hover {
+  background-color: var(--gold-light);
+  color: var(--navy);   /* 7.2:1 contrast, passes WCAG AAA */
+}
+
+.ql-icon {
+  font-size: 2rem;
+}
+
+/* ---------- 6. News & events ---------- */
+.section-title {
+  border-bottom: 3px solid var(--gold);
+  display: inline-block;
+  padding-bottom: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.news-item {
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.news-date {
+  font-size: 0.85rem;
+  color: #595959;            /* passes contrast on white */
+  margin-bottom: 0.25rem;
+}
+
+.event-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.event-date {
+  flex: 0 0 4rem;
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0;
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.event-date span {
+  display: block;
+  font-family: var(--body-font);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---------- 7. Footer ---------- */
+.site-footer {
+  background-color: var(--navy);
+  color: #fff;
+}
+
+.site-footer h2 {
+  color: var(--gold);
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+.site-footer hr {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Respect users who turn off motion in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  .quick-link {
+    transition: none;
+  }
+}
+
+
+/* ---------- 8. Inside pages: photo banner at the top ---------- */
+.page-banner {
+  position: relative;
+  padding: 5rem 0;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Dark layer over the photo so the white title passes contrast */
+.page-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.page-banner .container {
+  position: relative;      /* keeps the text above the dark layer */
+}
+
+.page-banner h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* One photo per page (change the file name to swap a photo) */
+.banner-government   { background-image: url("../images/slide-3.jpg"); }
+.banner-departments  { background-image: url("../images/slide-1.jpg"); background-position: center 48%; }
+.banner-services     { background-image: url("../images/event-2.jpg"); }
+.banner-community    { background-image: url("../images/event-1.jpg"); }
+.banner-contact      { background-image: url("../images/slide-2.jpg"); }
+
+/* ---------- 9. Simple white info cards ---------- */
+.info-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+/* ---------- 10. Departments sidebar ---------- */
+.sidebar {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  position: sticky;        /* stays in view while you scroll on laptops */
+  top: 1rem;
+}
+
+.sidebar a {
+  color: var(--navy);
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+.sidebar a:hover {
+  color: var(--navy);
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+}
+
+.dept-section {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+  scroll-margin-top: 1rem;
+}
+
+/* ---------- 11. Events list with images ---------- */
+.event-row {
+  border-radius: 0.5rem;
+  overflow: hidden;         /* rounds the photo's corners too */
+}
+
+.event-img {
+  width: 100%;
+  height: 260px;            /* same size for every event photo */
+  object-fit: cover;        /* crops to fit instead of stretching */
+}
+
+/* Links in body text: navy, easy to read */
+main a:not(.btn):not(.quick-link) {
+  color: var(--navy);
+}
+
+caption {
+  color: #595959;
+}
+
+/* ---------- 12. Navy versions of Bootstrap's dark buttons and table headers ---------- */
+.btn-dark {
+  --bs-btn-bg: var(--navy);
+  --bs-btn-border-color: var(--navy);
+  --bs-btn-hover-bg: var(--gold-light);
+  --bs-btn-hover-border-color: var(--gold-light);
+  --bs-btn-hover-color: var(--navy);
+  --bs-btn-active-bg: var(--gold-light);
+  --bs-btn-active-border-color: var(--gold-light);
+  --bs-btn-active-color: var(--navy);
+}
+
+.table-dark {
+  --bs-table-bg: var(--navy);
+  --bs-table-border-color: var(--navy);
+}
+
+/* Buttons: all caps to match the menu and quick links */
+.btn {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+}
+
+/* Space between menu items so the rounded gold boxes don't touch */
+@media (min-width: 992px) {
+  .navbar-nav {
+    gap: 0.5rem;
+  }
+}
+
+/* More breathing room between the logo line and the menu line (laptops) */
+@media (min-width: 992px) {
+  .site-header .navbar {
+    padding-top: 1.25rem;
+    padding-bottom: 1rem;
+  }
+  .site-header .navbar-brand {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Welcome headline stays put on top of every slide */
+.hero-caption {
+  z-index: 3;
+  pointer-events: none;    /* lets clicks pass through to the arrows */
+}
+
+/* More breathing room around the quick-link cards */
+.quick-links {
+  padding-top: 4.5rem !important;
+  padding-bottom: 4.5rem !important;
+}
+
+/* Keyboard focus on light backgrounds: navy outline (gold is too light there to pass 3:1) */
+main a:focus-visible,
+main button:focus-visible,
+main input:focus-visible,
+main select:focus-visible,
+main textarea:focus-visible {
+  outline-color: var(--navy);
+}
+
+/* Dropdown menus: smaller, cleaner text with more breathing room */
+.dropdown-menu {
+  padding: 0.5rem;
+  border: 0;
+  box-shadow: 0 8px 24px rgba(20, 33, 61, 0.15);
+}
+
+.dropdown-item {
+  font-size: 0.875rem;
+  font-weight: 400;          /* regular weight, lighter look */
+  color: var(--navy);
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--gold-light);
+  color: var(--navy);
+}
+
+/* ---------- 13. Navy "backing" colors behind photos ----------
+   These sit underneath the photos, so you never see them.
+   They tell accessibility checkers (like WAVE) what color is behind
+   the white text, and they show if a photo ever fails to load. */
+.hero-wrap {
+  position: relative;            /* the floating menu lines up with this box */
+  background-color: var(--navy);
+}
+
+.hero,
+.page-banner {
+  background-color: var(--navy);
+}
